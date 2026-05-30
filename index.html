@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>冥想计时与日志</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🧘 冥想计时</h1>
+        
+        <div class="main-content">
+            <div class="timer-section">
+                <div class="canvas-container">
+                    <canvas id="timerCanvas" width="400" height="400"></canvas>
+                    <div class="timer-text">
+                        <span id="timeDisplay">00:00</span>
+                        <span id="breathText">准备开始</span>
+                    </div>
+                </div>
+                <div class="breath-guide"></div>
+            </div>
+            
+            <div class="controls">
+                <div class="duration-selector">
+                    <label>选择冥想时长：</label>
+                    <div class="duration-buttons">
+                        <button class="duration-btn" data-minutes="5">5分钟</button>
+                        <button class="duration-btn" data-minutes="10">10分钟</button>
+                        <button class="duration-btn active" data-minutes="15">15分钟</button>
+                        <button class="duration-btn" data-minutes="20">20分钟</button>
+                        <button class="duration-btn" data-minutes="30">30分钟</button>
+                    </div>
+                </div>
+                
+                <div class="control-buttons">
+                    <button id="startBtn" class="btn-primary">开始冥想</button>
+                    <button id="pauseBtn" class="btn-secondary" style="display: none;">暂停</button>
+                    <button id="stopBtn" class="btn-secondary" style="display: none;">结束</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="history-section">
+            <h2>📊 最近冥想记录</h2>
+            <div class="chart-container">
+                <canvas id="chartCanvas" width="800" height="300"></canvas>
+            </div>
+            <div id="streak-badge" class="streak-badge" style="display: none;">
+                🎉 连续7天坚持！太棒了！
+            </div>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h2>冥想完成！🎉</h2>
+            <p class="modal-section">
+                <label>平静感 (1-5):</label>
+                <div class="rating" id="calmRating">
+                    <span class="star" data-value="1">1</span>
+                    <span class="star" data-value="2">2</span>
+                    <span class="star" data-value="3">3</span>
+                    <span class="star" data-value="4">4</span>
+                    <span class="star" data-value="5">5</span>
+                </div>
+            </p>
+            <p class="modal-section">
+                <label>专注度 (1-5):</label>
+                <div class="rating" id="focusRating">
+                    <span class="star" data-value="1">1</span>
+                    <span class="star" data-value="2">2</span>
+                    <span class="star" data-value="3">3</span>
+                    <span class="star" data-value="4">4</span>
+                    <span class="star" data-value="5">5</span>
+                </div>
+            </p>
+            <p class="modal-section">
+                <label>状态：</label>
+                <select id="moodSelect">
+                    <option value="很好">很好</option>
+                    <option value="不错">不错</option>
+                    <option value="一般">一般</option>
+                    <option value="分神">分神</option>
+                    <option value="很差">很差</option>
+                </select>
+            </p>
+            <p class="modal-section">
+                <label>备注：</label>
+                <textarea id="notesInput" placeholder="今天的感受..." rows="3"></textarea>
+            </p>
+            <div class="modal-buttons">
+                <button id="saveBtn" class="btn-primary">保存记录</button>
+                <button id="skipBtn" class="btn-secondary">跳过</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
